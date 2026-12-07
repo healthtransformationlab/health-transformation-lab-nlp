@@ -59,6 +59,19 @@ def test_deck_pages_one_slide_at_a_time_with_a_way_home(deck):
     assert html.count('integrity="sha384-') == 3 and html.count('crossorigin="anonymous"') == 3
 
 
+def test_access_agents_deck_sits_under_accessbench():
+    # #985: AccessBench's prong 2 deck marks AccessBench active in the top nav, names prong 1, walks one synthetic oral
+    # health case through the five steps, and says it is a proposal, not a result
+    html, _ = build_decks.render("access_agents")
+    assert f'<a class="deck active" href="{build_decks.SITE}/access-bench/">AccessBench</a>' in html
+    assert html.count('class="deck active"') == 1
+    said = " ".join(" ".join(build_decks.visible_text(s)) + " " + n
+                    for _, s, n in build_decks.slides(REPO_ROOT / "docs" / "access_agents"))
+    for needed in ("AccessBench: Oral Health", "MCP", "synthetic", "proposal", "emergency care", "Coverage",
+                   "Directory", "Scheduling", "Claims", "appeal", "consent"):
+        assert needed in said, needed
+
+
 def test_deck_disclaimer_is_never_cut_off():
     # the synthetic-data line wraps on a narrow screen instead of ending in an ellipsis (PR #179 review)
     rule = re.search(r"\.disclaimer\{[^}]*\}", build_decks.HEAD).group(0)
