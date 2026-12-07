@@ -55,6 +55,14 @@ proposed or names its source; nothing is presented as built or measured.
 | Generated files not hand-edited | Pass: `deck.html` and `full_text_and_notes.md` come from `build_decks.py` |
 | Issue, branch, `Closes` | Pass: #985 with its four parts, `docs/985-044-access-agents-deck` |
 
+## Update, 2026-12-07: the tools slide
+
+The owner asked for the oral health, mental health and other equivalents of `find_doctor` and `find_insurance_plan`.
+Slide 7 now names the proposed tools for each AccessBench section (Oral Health, Medical Care, Mental Health) and four
+shared ones; `docs/access_agents/tools.md` gives each tool's inputs and returns. Crisis support comes first in the mental
+health set, and a test checks that order and that every tool on the slide has a row in `tools.md`. The 988 Lifeline
+number is registered in `docs/claims.yaml` as an identifier. The deck is now ten slides; checked at 1920 x 1080.
+
 ## Findings
 
 - 🔵 Nit: the site cover (`img/access_agents_deck_cover.png`, in the site PR) is rendered once by hand, like the

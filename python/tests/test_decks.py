@@ -70,6 +70,19 @@ def test_access_agents_deck_sits_under_accessbench():
     for needed in ("AccessBench: Oral Health", "MCP", "synthetic", "proposal", "emergency care", "Coverage",
                    "Directory", "Scheduling", "Claims", "appeal", "consent"):
         assert needed in said, needed
+    # the owner asked (2026-12-07) for the oral health, medical care and mental health equivalents of find_doctor and
+    # find_insurance_plan: the tools slide names them, crisis support comes first, and docs/access_agents/tools.md
+    # documents every tool the slide names
+    tools_slide = next(s for sid, s, _ in build_decks.slides(REPO_ROOT / "docs" / "access_agents") if sid == "tools")
+    names = set(re.findall(r"<code>(?:<b>)?([a-z_]+)(?:</b>)?</code>", tools_slide))
+    for needed in ("find_dentist", "find_dental_plan", "find_doctor", "find_insurance_plan", "find_therapist",
+                   "find_crisis_support", "book_ride"):
+        assert needed in names, needed
+    catalog = (REPO_ROOT / "docs" / "access_agents" / "tools.md").read_text(encoding="utf-8")
+    for name in names:
+        assert f"| `{name}` |" in catalog, f"docs/access_agents/tools.md has no row for {name}"
+    text = " ".join(build_decks.visible_text(tools_slide))
+    assert text.index("find_crisis_support") < text.index("find_therapist")
 
 
 def test_deck_disclaimer_is_never_cut_off():
