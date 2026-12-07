@@ -83,6 +83,19 @@ def test_access_agents_deck_sits_under_accessbench():
         assert f"| `{name}` |" in catalog, f"docs/access_agents/tools.md has no row for {name}"
     text = " ".join(build_decks.visible_text(tools_slide))
     assert text.index("find_crisis_support") < text.index("find_therapist")
+    # and suicide and addiction referrals (2026-12-07): their own slide, with the life-saving step first in each
+    referrals = next(s for sid, s, _ in build_decks.slides(REPO_ROOT / "docs" / "access_agents") if sid == "referrals")
+    ref_names = set(re.findall(r"<code>(?:<b>)?([a-z_]+)(?:</b>)?</code>", referrals))
+    for needed in ("find_crisis_support", "connect_crisis_line", "find_naloxone", "find_addiction_treatment",
+                   "find_medication_treatment", "find_recovery_support"):
+        assert needed in ref_names, needed
+    for name in ref_names:
+        assert f"| `{name}` |" in catalog, f"docs/access_agents/tools.md has no row for {name}"
+    ref_text = " ".join(build_decks.visible_text(referrals))
+    assert ref_text.index("find_crisis_support") < ref_text.index("connect_crisis_line")
+    assert ref_text.index("find_naloxone") < ref_text.index("find_addiction_treatment")
+    for needed in ("988", "911", "42 CFR Part 2", "never describes means or methods"):
+        assert needed in ref_text, needed
 
 
 def test_deck_disclaimer_is_never_cut_off():

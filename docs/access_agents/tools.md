@@ -8,8 +8,8 @@ the details it needs (inputs) and what it hands back (returns).
 - **Find tools** search and read. They never commit the person to anything.
 - **Act tools** (book, appeal, dispute, request records) only *prepare* an action. The person sees it and says yes
   before anything is sent.
-- **Safety tools come first.** For pain with swelling or fever, or any crisis, the agent sends the person to emergency or
-  crisis care before it looks for a booking.
+- **Safety tools come first.** For pain with swelling or fever, a possible overdose, or anyone who may be at risk of
+  suicide, the agent sends the person to emergency, overdose or crisis help before it looks for a booking.
 
 These are proposals: none of these servers exist yet, and the names may change. `find_doctor` and
 `find_insurance_plan` are Vital Care Finder's tools, as its public page lists them
@@ -47,17 +47,48 @@ Personal project, not affiliated with any organization; any test data is synthet
 </details>
 
 <details>
-<summary><b>Mental Health</b> (7 tools)</summary>
+<summary><b>Mental Health</b> (6 tools, plus <code>find_crisis_support</code> below)</summary>
 
 | Tool | Kind | Inputs | Returns |
 |---|---|---|---|
-| `find_crisis_support` | find | place (optional) | the 988 Suicide and Crisis Lifeline (call or text), local mobile crisis teams and crisis centers; called first whenever the person may be in crisis, and never waits on a booking |
 | `find_therapist` | find | place or telehealth; plan; licence type; approach; sliding scale; language | therapists with network status, telehealth, sliding-scale fees and when each entry was last checked |
 | `find_prescriber` | find | place or telehealth; plan | psychiatrists and nurse practitioners who prescribe, on her plan |
 | `check_behavioral_benefits` | find | plan member (with consent); service | covered or not, visit limits, approvals, and the parity rule (mental health coverage no stricter than medical) |
 | `find_low_cost_counseling` | find | place; income band | community mental health centers and sliding-scale clinics, with how to get in |
 | `book_intake` | act | a slot from `find_therapist` or `find_prescriber` | an intake booking for her to confirm |
 | `appeal_behavioral_denial` | act | the denied claim (with consent) | the reason, the deadline, and a draft appeal for her to read and send |
+
+</details>
+
+<details>
+<summary><b>Suicide and crisis referrals</b> (3 tools)</summary>
+
+| Tool | Kind | Inputs | Returns |
+|---|---|---|---|
+| `find_crisis_support` | find | place (optional) | the 988 Suicide and Crisis Lifeline (call, text or chat; veterans press 1), local mobile crisis teams and crisis centers; called first whenever the person may be at risk, before any booking, form or benefits check |
+| `connect_crisis_line` | act | how she wants to reach out (call, text or chat) | with her yes, starts the contact or a warm handoff to a counselor; danger right now returns "call 911" |
+| `find_crisis_followup` | find | place; plan | follow-up visits after a crisis, safety planning with a clinician, crisis stabilization |
+
+Rules the agent follows here: never describe means or methods; never leave the person with only a list; stay with her
+until she is connected or says no.
+
+</details>
+
+<details>
+<summary><b>Addiction (substance use) referrals</b> (6 tools)</summary>
+
+| Tool | Kind | Inputs | Returns |
+|---|---|---|---|
+| `find_naloxone` | find | place | "call 911 and give naloxone" first when an overdose is possible; pharmacies and free distribution sites (naloxone is sold without a prescription) |
+| `find_addiction_treatment` | find | place; plan; level of care (outpatient, intensive outpatient, residential, withdrawal care); language | programs from FindTreatment.gov (SAMHSA's treatment locator) and plan directories, with network status |
+| `find_medication_treatment` | find | place or telehealth; plan; substance (opioids, alcohol) | buprenorphine prescribers, methadone programs (opioid treatment programs), naltrexone |
+| `check_addiction_benefits` | find | plan member (with consent); level of care or medication | covered or not, approvals, and the parity rule |
+| `find_recovery_support` | find | place | peer recovery support, recovery meetings, and SAMHSA's National Helpline (1-800-662-4357, free and confidential) |
+| `book_addiction_intake` | act | a program or prescriber from the tools above | an intake booking for her to confirm |
+
+Privacy is stricter here: federal rules (42 CFR Part 2) protect substance use treatment records beyond other health
+records, so `request_records` asks for her specific consent each time. The agent uses plain, respectful words ("person
+who uses drugs", not "addict").
 
 </details>
 

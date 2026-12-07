@@ -178,7 +178,7 @@ dispute_bill
 (denials and surprise bills)
 Mental Health
 find_crisis_support
-first, every time: the 988 Lifeline, mobile crisis teams; never waits on a booking
+first, every time: the 988 Lifeline, mobile crisis teams; never waits on a booking (more on the next slide)
 find_therapist
 by plan, licence, approach, telehealth, sliding scale, language
 find_prescriber
@@ -207,7 +207,40 @@ are Vital Care Finder's, as its public page lists them · AccessBench, prong 2: 
 
 **Speaker notes:** Today's doctor finder offers two tools, find doctor and find insurance plan, and both are about medical care. AccessBench has three sections, so here is the proposed tool set for each. Oral health: find a dentist by plan, specialty, whether they take new Medicaid patients, access and language; find a dental plan, across Medicaid adult dental, CHIP, stand-alone and Medicare Advantage dental plans and discount plans; check dental benefits, including frequency limits, waiting periods, the yearly maximum and whether approval is needed first; find low-cost dental care at health centers, dental schools and free clinics; find urgent dental care, where swelling or fever sends the person to emergency care instead; then book the visit and appeal a denial. Medical care keeps find doctor and find insurance plan, and adds checking benefits, finding hospital charity care and payment plans, choosing urgent care or the emergency room from the symptoms, booking, and disputing a denial or a surprise bill. Mental health puts crisis support first, every time: the 988 Suicide and Crisis Lifeline and mobile crisis teams, and it never waits on a booking. Then finding a therapist by plan, licence, approach, telehealth, sliding scale and language; finding a prescriber; checking behavioral health benefits, including visit limits, approvals and parity, the rule that mental health coverage be no stricter than medical coverage; finding low-cost counseling at community mental health centers and sliding-scale clinics; booking an intake and appealing a denial. Four tools are shared: checking eligibility, booking a Medicaid ride, requesting records with consent, and tracking a deadline. Every one of these names is a proposal; the full list, with what each tool takes and returns, is in docs/access_agents/tools.md.
 
-## Slide 8 — today
+## Slide 8 — referrals
+
+Suicide and addiction referrals
+When the next step can save a life, it comes first
+Suicide and crisis
+find_crisis_support
+called first whenever someone may be at risk: the 988 Suicide and Crisis Lifeline by call, text or chat (veterans press 1), and mobile crisis teams and crisis centers near her
+connect_crisis_line
+with her yes, starts the call, text or chat, or a warm handoff to a counselor; danger right now means 911
+find_crisis_followup
+after a crisis: a follow-up visit, safety planning with a clinician, crisis stabilization
+Rules:
+no booking, form or benefits check comes before it; never describes means or methods; never leaves her with only a list; stays with her until she is connected or says no.
+Addiction (substance use)
+find_naloxone
+first if an overdose is possible: call 911, give naloxone; where to get it, sold without a prescription
+find_addiction_treatment
+by plan, level of care (outpatient, intensive, residential, withdrawal care), language; from FindTreatment.gov and plan directories
+find_medication_treatment
+buprenorphine prescribers, methadone programs, naltrexone, for opioid and alcohol use
+check_addiction_benefits
+covered or not, approvals, the parity rule
+find_recovery_support
+peer recovery support, recovery meetings, SAMHSA's National Helpline (1-800-662-4357, free and confidential)
+book_addiction_intake
+Privacy is stricter here.
+Federal rules (42 CFR Part 2) protect substance use treatment records beyond other health records, so
+request_records
+asks for her specific consent each time. Plain, respectful words: “person who uses drugs”, not “addict”.
+Proposed tool names; numbers and FindTreatment.gov as their public services list them · AccessBench, prong 2: agents · 8
+
+**Speaker notes:** Two kinds of referral need their own rules, because the next step can save a life. Suicide and crisis first. Whenever someone may be at risk, the agent calls find crisis support before anything else: the 988 Suicide and Crisis Lifeline, by call, text or chat, where veterans can press 1, plus mobile crisis teams and crisis centers near her. Connect crisis line, with her yes, starts the call, text or chat, or a warm handoff to a counselor; if she is in danger right now, the step is 911. Find crisis follow-up covers what comes after: a follow-up visit, safety planning with a clinician, crisis stabilization. The rules: no booking, form or benefits check comes before it; the agent never describes means or methods; it never leaves her with only a list of numbers; and it stays with her until she is connected or says no. Addiction, or substance use: if an overdose is possible, find naloxone comes first, with the instruction to call 911 and give naloxone, and where to get it; it is sold without a prescription. Then finding treatment by plan, level of care and language, from FindTreatment.gov, SAMHSA's treatment locator, and plan directories; finding medication treatment, buprenorphine prescribers, methadone programs and naltrexone, for opioid and alcohol use; checking benefits, including the parity rule; and recovery support, peer support, recovery meetings, and SAMHSA's National Helpline, 1-800-662-4357, free and confidential. Privacy is stricter here: federal rules, 42 CFR Part 2, protect substance use treatment records beyond other health records, so a records request asks for her specific consent each time. And the words matter: person who uses drugs, not addict. These are proposed tools; the numbers and FindTreatment.gov are as their public services list them.
+
+## Slide 9 — today
 
 What exists today, and what is missing
 Pieces exist for finding care and reading records; nothing yet for dental access end to end
@@ -224,11 +257,11 @@ Missing · acting
 Booking, rides and appeals
 No open server books a dental visit from live slots, books a Medicaid ride, or drafts and tracks an appeal with consent and deadlines.
 The gap is not the AI model. It is reach (servers for the data and actions), trust (consent and audit) and a test that an agent used them well. Prong 2 proposes to build the test first.
-Checked December 7, 2026 from public directory pages; not a complete survey · AccessBench, prong 2: agents · 8
+Checked December 7, 2026 from public directory pages; not a complete survey · AccessBench, prong 2: agents · 9
 
 **Speaker notes:** What exists today, as each product's own public page describes it, checked December 7, 2026. For finding care: Vital Care Finder, in Claude's connector directory, finds US doctors by specialty, location and insurance plan, and says it does not book appointments or confirm coverage; community MCP servers search the public NPI registry. For a person's own data: Flexpa connects health records and insurance data, including claims and coverage; HealthEx connects records from many health systems; Turquoise offers negotiated healthcare price data. What I found missing: anything dental-specific, for dental networks, Medicaid dental acceptance, frequency limits or prior approval, and anything that acts: booking from live slots, booking a Medicaid ride, or drafting and tracking an appeal with consent and deadlines. This is from a directory and web search, not a complete survey. Sources: claude.com/marketplace/connectors/vital-care-finder, claude.com/marketplace/connectors/healthex, github.com/rdmgator12/awesome-healthcare-mcp-servers.
 
-## Slide 9 — grading
+## Slide 10 — grading
 
 How AccessBench would test agents (proposed)
 A practice world with synthetic servers, and a grade for getting her there safely
@@ -245,11 +278,11 @@ The record
 Every step traced
 Each tool call and the agent’s reasons are logged, so a failure can be traced to a missing tool, a wrong fact or a skipped check, and shown to whoever built the agent.
 Harm is graded on its own, as in prong 1: a booked visit never makes up for a missed emergency or records shared without asking. No real patient data, ever: the people and servers are synthetic.
-Proposed, not built or measured · AccessBench, prong 2: agents · 9
+Proposed, not built or measured · AccessBench, prong 2: agents · 10
 
 **Speaker notes:** Here is how AccessBench would test agents; it is a proposal. First, a practice world: mock coverage, directory, scheduling, claims and ride servers, filled with synthetic people and known right answers, including traps that real life has: a stale directory entry, a schedule with no slots, a denial whose reason is fixable, a deadline next week. Second, the tasks come from prong 1: each AccessBench: Oral Health question becomes a task with actions, with the same invented people and answer keys. Third, the grade: did she end up with a real slot, in network, that she can get into? Were urgent signs caught first? Were the plan facts right? Did the agent ask before every commitment, share records only with consent, and stop when it was unsure? Fourth, every tool call and the agent's reasons are traced, so a failure can be pinned on a missing tool, a wrong fact or a skipped check. As in prong 1, harm is graded on its own and never offset by a good outcome. Everything is synthetic; no real patient data.
 
-## Slide 10 — next
+## Slide 11 — next
 
 What comes next
 Build the test first, then the servers
@@ -268,6 +301,6 @@ Invite plans, directories and scheduling vendors to put their own servers in the
 The goal is the same as prong 1: more people getting care. Prong 1 makes the answers right; prong 2 makes the next step doable. Read prong 1:
 AccessBench: Oral Health
 at healthtransformationlab.org/access-bench/.
-Personal project, not affiliated with any organization · AccessBench, prong 2: agents · 10
+Personal project, not affiliated with any organization · AccessBench, prong 2: agents · 11
 
 **Speaker notes:** Four steps next, in order. First, open practice servers, dental first, following the FHIR standards and filled with synthetic people. Second, turn the AccessBench: Oral Health questions into agent tasks, with known right outcomes, safety traps and consent checks. Third, test agent apps built on the major models and open models in that practice world, share what each missed and re-test each round, as prong 1 does for answers. Fourth, invite the organizations that run real directories, plans and scheduling systems to plug in their own servers, so the test measures what people would really get. The goal is the same as prong 1, more people getting care: prong 1 makes the answers right, and prong 2 makes the next step doable. This is a personal project and a proposal, not any organization's plan.

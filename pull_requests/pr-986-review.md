@@ -63,6 +63,16 @@ shared ones; `docs/access_agents/tools.md` gives each tool's inputs and returns.
 health set, and a test checks that order and that every tool on the slide has a row in `tools.md`. The 988 Lifeline
 number is registered in `docs/claims.yaml` as an identifier. The deck is now ten slides; checked at 1920 x 1080.
 
+## Update, 2026-12-07: suicide and addiction referrals
+
+The owner asked for addiction and suicide referrals too. Slide 8 adds them: suicide and crisis (`find_crisis_support`
+first, `connect_crisis_line`, `find_crisis_followup`, with rules: nothing comes before it, no means or methods, never only
+a list) and addiction (`find_naloxone` first, then treatment, medication treatment, benefits, recovery support and an
+intake), plus the stricter consent for substance use records (42 CFR Part 2). The numbers (988, veterans press 1, 911,
+SAMHSA's National Helpline 1-800-662-4357) and FindTreatment.gov were checked today against samhsa.gov and usa.gov, and
+are registered in `docs/claims.yaml` as identifiers. A test checks that the life-saving step comes first in each list and
+that every tool has a row in `tools.md`. The deck is now eleven slides; checked at 1920 x 1080.
+
 ## Findings
 
 - 🔵 Nit: the site cover (`img/access_agents_deck_cover.png`, in the site PR) is rendered once by hand, like the
