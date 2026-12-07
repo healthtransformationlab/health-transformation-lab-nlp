@@ -96,6 +96,14 @@ def test_access_agents_deck_sits_under_accessbench():
     assert ref_text.index("find_naloxone") < ref_text.index("find_addiction_treatment")
     for needed in ("988", "911", "42 CFR Part 2", "never describes means or methods"):
         assert needed in ref_text, needed
+    # the owner's wisdom teeth example (#987): a "preapproval" is an estimate, checked in writing before surgery
+    wisdom = next(s for sid, s, _ in build_decks.slides(REPO_ROOT / "docs" / "access_agents") if sid == "wisdom-teeth")
+    wisdom_text = " ".join(build_decks.visible_text(wisdom))
+    for needed in ("check_prior_authorization", "get_cost_estimate", "does not promise payment", "before",
+                   "Synthetic", "American Dental Association"):
+        assert needed in wisdom_text, needed
+    for name in set(re.findall(r"<code>(?:<b>)?([a-z_]+)(?:</b>)?</code>", wisdom)):
+        assert f"| `{name}` |" in catalog, f"docs/access_agents/tools.md has no row for {name}"
 
 
 def test_deck_disclaimer_is_never_cut_off():

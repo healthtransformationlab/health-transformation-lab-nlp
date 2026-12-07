@@ -17,13 +17,15 @@ These are proposals: none of these servers exist yet, and the names may change. 
 Personal project, not affiliated with any organization; any test data is synthetic.
 
 <details>
-<summary><b>Oral Health</b> (7 tools)</summary>
+<summary><b>Oral Health</b> (9 tools)</summary>
 
 | Tool | Kind | Inputs | Returns |
 |---|---|---|---|
 | `find_dentist` | find | place; plan; specialty (general, pediatric, oral surgeon, periodontist, endodontist); taking new Medicaid patients; step-free entry; language | dentists with network status, the date their entry was last checked, and a flag when it should be confirmed by phone |
 | `find_dental_plan` | find | state; age; income band; current coverage | plans she could join: Medicaid adult dental (if the state covers it), CHIP, stand-alone and Medicare Advantage dental plans, discount plans (labelled as not insurance) |
 | `check_dental_benefits` | find | plan member (with consent); procedure (CDT code or plain words) | covered or not, frequency limits, waiting periods, yearly maximum, whether approval is needed first, what she may owe |
+| `check_prior_authorization` | find | plan member (with consent); the planned procedure, teeth and provider | which plan must approve (dental, medical or both), whether an approval is on file, and what it covers in writing: plan, procedure codes, teeth, provider, sedation included or not, valid until; always notes that a dental preauthorization or predetermination is an estimate that does not promise payment, since benefits are decided on the date of service |
+| `get_cost_estimate` | find | plan member (with consent); the planned procedure, provider and facility | what she would owe if the plan pays as estimated, and if it doesn't, with each separate bill (surgeon, sedation, facility) listed |
 | `find_low_cost_dental` | find | place; age; income band | health center dental clinics, dental schools, free clinics and events, with how to get in |
 | `find_urgent_dental` | find | place; symptoms | same-day dental care; swelling, fever, or trouble swallowing or breathing returns "emergency care now" instead |
 | `book_dental_visit` | act | a slot from `find_dentist`; the reason for the visit | a booking for her to confirm; nothing is booked before her yes |
