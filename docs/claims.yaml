@@ -796,3 +796,24 @@ access:
     - value: "608662392694095"
       kind: identifier
       covers: the Databricks job run id these results come from
+access_agents:
+  tools:
+    - value: "988"
+      kind: identifier
+      covers: the US 988 Suicide and Crisis Lifeline's phone number, named as the first crisis tool's route, not a measurement
+  referrals:
+    - value: "988"
+      kind: identifier
+      covers: the US 988 Suicide and Crisis Lifeline's number (call, text or chat), not a measurement
+    - value: "911"
+      kind: identifier
+      covers: the US emergency number, for danger right now or a possible overdose
+    - value: "800"
+      kind: identifier
+      covers: part of SAMHSA's National Helpline number, 1-800-662-4357
+    - value: "662"
+      kind: identifier
+      covers: part of SAMHSA's National Helpline number, 1-800-662-4357
+    - value: "4357"
+      kind: identifier
+      covers: part of SAMHSA's National Helpline number, 1-800-662-4357

@@ -65,7 +65,7 @@ are synthetic, from real public asks; discount and voucher questions are next. A
 
 | For | Go to |
 |---|---|
-| **Executives** (7 slides) | [read the pitch with speaker notes](docs/access/full_text_and_notes.md) · [slides](docs/access/deck.html) · [PowerPoint](docs/access/access_bench.pptx) |
+| **Executives** (7 slides) | [read the pitch with speaker notes](docs/access/full_text_and_notes.md) · [slides](docs/access/deck.html) · [PowerPoint](docs/access/access_bench.pptx) · prong 2, agents and MCP servers that act (proposed): [notes](docs/access_agents/full_text_and_notes.md) · [slides](docs/access_agents/deck.html) |
 
 ## Run it
 

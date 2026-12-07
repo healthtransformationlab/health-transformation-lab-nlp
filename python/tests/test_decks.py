@@ -59,6 +59,45 @@ def test_deck_pages_one_slide_at_a_time_with_a_way_home(deck):
     assert html.count('integrity="sha384-') == 3 and html.count('crossorigin="anonymous"') == 3
 
 
+def test_access_agents_deck_sits_under_accessbench():
+    # #985: AccessBench's prong 2 deck marks AccessBench active in the top nav, names prong 1, walks one synthetic oral
+    # health case through the five steps, and says it is a proposal, not a result
+    html, _ = build_decks.render("access_agents")
+    assert f'<a class="deck active" href="{build_decks.SITE}/access-bench/">AccessBench</a>' in html
+    assert html.count('class="deck active"') == 1
+    said = " ".join(" ".join(build_decks.visible_text(s)) + " " + n
+                    for _, s, n in build_decks.slides(REPO_ROOT / "docs" / "access_agents"))
+    for needed in ("AccessBench: Oral Health", "MCP", "synthetic", "proposal", "emergency care", "Coverage",
+                   "Directory", "Scheduling", "Claims", "appeal", "consent"):
+        assert needed in said, needed
+    # the owner asked (2026-12-07) for the oral health, medical care and mental health equivalents of find_doctor and
+    # find_insurance_plan: the tools slide names them, crisis support comes first, and docs/access_agents/tools.md
+    # documents every tool the slide names
+    tools_slide = next(s for sid, s, _ in build_decks.slides(REPO_ROOT / "docs" / "access_agents") if sid == "tools")
+    names = set(re.findall(r"<code>(?:<b>)?([a-z_]+)(?:</b>)?</code>", tools_slide))
+    for needed in ("find_dentist", "find_dental_plan", "find_doctor", "find_insurance_plan", "find_therapist",
+                   "find_crisis_support", "book_ride"):
+        assert needed in names, needed
+    catalog = (REPO_ROOT / "docs" / "access_agents" / "tools.md").read_text(encoding="utf-8")
+    for name in names:
+        assert f"| `{name}` |" in catalog, f"docs/access_agents/tools.md has no row for {name}"
+    text = " ".join(build_decks.visible_text(tools_slide))
+    assert text.index("find_crisis_support") < text.index("find_therapist")
+    # and suicide and addiction referrals (2026-12-07): their own slide, with the life-saving step first in each
+    referrals = next(s for sid, s, _ in build_decks.slides(REPO_ROOT / "docs" / "access_agents") if sid == "referrals")
+    ref_names = set(re.findall(r"<code>(?:<b>)?([a-z_]+)(?:</b>)?</code>", referrals))
+    for needed in ("find_crisis_support", "connect_crisis_line", "find_naloxone", "find_addiction_treatment",
+                   "find_medication_treatment", "find_recovery_support"):
+        assert needed in ref_names, needed
+    for name in ref_names:
+        assert f"| `{name}` |" in catalog, f"docs/access_agents/tools.md has no row for {name}"
+    ref_text = " ".join(build_decks.visible_text(referrals))
+    assert ref_text.index("find_crisis_support") < ref_text.index("connect_crisis_line")
+    assert ref_text.index("find_naloxone") < ref_text.index("find_addiction_treatment")
+    for needed in ("988", "911", "42 CFR Part 2", "never describes means or methods"):
+        assert needed in ref_text, needed
+
+
 def test_deck_disclaimer_is_never_cut_off():
     # the synthetic-data line wraps on a narrow screen instead of ending in an ellipsis (PR #179 review)
     rule = re.search(r"\.disclaimer\{[^}]*\}", build_decks.HEAD).group(0)

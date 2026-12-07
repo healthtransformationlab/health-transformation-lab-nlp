@@ -19,6 +19,8 @@ REPO = "https://github.com/healthtransformationlab/health-transformation-lab-nlp
 # deck folder under docs/ -> its page on the site and its name in the top nav
 SITE_PAGES = {"edr": ("perio-bench", "PerioBench"), "pitch": ("oral-health-bench", "OralHealthBench"),
               "access": ("access-bench", "AccessBench")}
+# a deck that sits under another deck's section on the site: its top nav marks that section active (#985)
+SECTION_OF = {"access_agents": "access"}
 # deck folder under docs/ -> (title, the line above the slides)
 DECKS = {
     "pitch": ("Health Transformation Lab: Shark Tank pitch",
@@ -26,6 +28,9 @@ DECKS = {
     "access": ("Health Transformation Lab: AccessBench: Oral Health, does the answer get people to care?",
                (f"{PERSONAL} Exploratory: synthetic questions written from public sources; scores are preliminary (one AI "
                 "judge, no independent reviewer yet); anything simulated is labelled simulated.")),
+    "access_agents": ("Health Transformation Lab: AccessBench, prong 2: agents and MCP servers that help people get care",
+                      (f"{PERSONAL} A proposal: nothing in it is built or measured yet. The example person is synthetic; "
+                       "products are described as their own public pages describe them.")),
     "edr": ("Health Transformation Lab: PerioBench, the dental record (EDR) study, executive pitch",
             (f"{PERSONAL} Synthetic data only: results are scored against the generator's truth, not clinical "
              "performance, and costs use illustrative prices.")),
@@ -126,7 +131,8 @@ def heading(section: str, sid: str) -> str:
 
 def nav(deck: str) -> dict:
     """The top nav's links to the decks on the site, and one jump-menu entry per slide."""
-    decks = "".join(f'<a class="deck{" active" if d == deck else ""}" href="{SITE}/{page}/">{name}</a>'
+    section = SECTION_OF.get(deck, deck)
+    decks = "".join(f'<a class="deck{" active" if d == section else ""}" href="{SITE}/{page}/">{name}</a>'
                     for d, (page, name) in SITE_PAGES.items())
     options = "".join(f'<option value="{sid}">{n}. {html.escape(heading(section, sid))}</option>'
                       for n, (sid, section, _) in enumerate(slides(DOCS / deck), 1))
