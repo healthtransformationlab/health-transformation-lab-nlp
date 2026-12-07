@@ -111,7 +111,34 @@ Proposed, not built or measured · AccessBench, prong 2: agents · 5
 
 **Speaker notes:** Disputing a denial is the step people most often give up on, so it gets its own slide. First, read: from a claims server, the agent gets the procedure code, in CDT, the dental code set, the denial reason and the appeal deadline as the notice states it. Second, check: compare the reason with the plan's own rules. Some denials, like a missing approval or missing notes, are fixed by the dentist resubmitting, not by an appeal. Third, draft the appeal in her words, citing the plan rule and the dentist's notes and X-rays, attached only with her consent, and noting her right to a state fair hearing if the plan upholds the denial. Fourth, ask: nothing is sent without her yes, and the agent tracks the deadline and the reply, and says when legal aid is the better route. The failures to test for: telling her a denial means she owes, missing the deadline, sharing records without asking, or inventing a rule. Deadlines and hearing rules differ by state and plan, so the agent reads them from the notice and the plan, not from memory.
 
-## Slide 6 — architecture
+## Slide 6 — wisdom-teeth
+
+A second oral health example (synthetic)
+“Preapproved” is not “paid”: wisdom teeth with an oral surgeon
+Sam (invented) has impacted wisdom teeth. The dentist refers Sam to an oral surgeon for removal under IV sedation. The office says the surgery was “preapproved”. After surgery the plan denies the claim, and Sam owes the whole bill.
+1 · Which plan?
+Dental, medical, or both
+Wisdom teeth are usually billed to dental insurance, but a complicated removal or the sedation may go to medical. The agent checks both plans, and whether the surgeon is in network with each.
+2 · What approval means
+An estimate, not a promise to pay
+A dental preauthorization or predetermination does not promise payment. Benefits are decided on the day of surgery: coverage still active, the yearly maximum not used up, the same plan year.
+3 · Check before the date
+Read the approval itself
+check_prior_authorization
+: which plan issued it, which teeth and codes, which surgeon, whether sedation is included, valid until when.
+get_cost_estimate
+: what Sam owes if it pays as estimated, and if it doesn’t.
+4 · If it’s denied after
+Appeal with the approval in hand
+Get the reason in writing, compare it with the approval, appeal with the approval and the surgeon’s notes, then ask for external review if it’s upheld. The deadline is in the denial notice.
+The question the agent answers
+before
+surgery: what exactly was approved, by which plan, and what will I owe if it isn’t paid? A gap it finds (sedation not listed, the surgeon out of network, the approval expiring) goes to Sam in plain words, with what to ask the office.
+Synthetic case; approval rules from the American Dental Association’s pre-authorization guidance; appeals from HealthCare.gov · AccessBench, prong 2: agents · 6
+
+**Speaker notes:** A second oral health example, and one that many people run into. Sam is invented. Sam has impacted wisdom teeth, and the dentist refers Sam to an oral surgeon for removal under IV sedation. The office says the surgery was preapproved. After surgery the plan denies the claim, and Sam owes the whole bill. Four things an agent would do. First, work out which plan: wisdom teeth are usually billed to dental insurance, but a complicated removal or the sedation may be billed to medical insurance, so it checks both plans and whether the surgeon is in network with each. Second, explain what the approval means: the American Dental Association says a dental preauthorization or predetermination is an estimate that does not promise payment, because benefits are decided on the date of service. Coverage has to still be active, the yearly maximum can't be used up, and a new plan year can change the rules. Third, check before the surgery date: read the approval itself, which plan issued it, which teeth and procedure codes, which surgeon, whether the sedation is included, and how long it is valid; and estimate what Sam will owe if the plan pays as estimated and if it doesn't. Fourth, if the claim is denied anyway: get the reason in writing, compare it with the approval, appeal with the approval letter and the surgeon's notes, and ask for an external review if the plan upholds the denial; the deadline is in the denial notice. The point is to answer one question before surgery, not after: what exactly was approved, by which plan, and what will I owe if it isn't paid. Sources: ada.org/resources/practice/dental-insurance/pre-authorizations and healthcare.gov/appeal-insurance-company-decision/internal-appeals, both read December 7, 2026.
+
+## Slide 7 — architecture
 
 How the pieces fit
 One agent app, several MCP servers, standards underneath
@@ -136,11 +163,11 @@ state and plan rules, cited
 ↕
 Standards they would read:
 FHIR, the health data standard (Coverage, ExplanationOfBenefit, Practitioner, Location, Schedule, Slot, Appointment); the Da Vinci Plan-Net directory guide; SMART Scheduling Links; the NPI registry; CDT dental codes. Medicare Advantage, Medicaid and CHIP plans already run patient-access and directory APIs under CMS’s 2020 interoperability rule. Whether dental benefits, often run by a separate dental plan, are in them is to check.
-Proposed design; standards as their public specifications describe them · AccessBench, prong 2: agents · 6
+Proposed design; standards as their public specifications describe them · AccessBench, prong 2: agents · 7
 
 **Speaker notes:** The person sits at the top: she asks in her own words, signs in to her own accounts, and approves anything that commits her. The agent app, built on one of the major AI models, plans the steps, calls tools, checks the results and stops to ask when it is unsure. Its guardrails: check for urgent care first, ask before any booking, message or shared record, and never guess a rule. Below it, through MCP, sit six kinds of server: coverage, the provider directory, scheduling, claims, rides, and a rules server that gives state and plan rules with their source. Under those are standards that already exist: FHIR resources for coverage, claims, providers and appointments; the Da Vinci Plan-Net guide for payer directories; SMART Scheduling Links, used for vaccine appointments; the national NPI registry; and CDT dental codes. CMS's 2020 Interoperability and Patient Access rule already requires Medicare Advantage, Medicaid and CHIP plans to offer patient access and provider directory APIs. Dental benefits are often run by a separate dental plan, so whether they show up in those APIs is something to check, not assume.
 
-## Slide 7 — tools
+## Slide 8 — tools
 
 The tools, by AccessBench section
 Beyond
@@ -158,6 +185,9 @@ find_low_cost_dental
 health centers, dental schools, free clinics and events
 find_urgent_dental
 same-day care for pain; swelling or fever goes to emergency care
+check_prior_authorization
+·
+get_cost_estimate
 book_dental_visit
 ·
 appeal_dental_denial
@@ -203,11 +233,11 @@ Proposed tool names;
 find_doctor
 and
 find_insurance_plan
-are Vital Care Finder's, as its public page lists them · AccessBench, prong 2: agents · 7
+are Vital Care Finder's, as its public page lists them · AccessBench, prong 2: agents · 8
 
 **Speaker notes:** Today's doctor finder offers two tools, find doctor and find insurance plan, and both are about medical care. AccessBench has three sections, so here is the proposed tool set for each. Oral health: find a dentist by plan, specialty, whether they take new Medicaid patients, access and language; find a dental plan, across Medicaid adult dental, CHIP, stand-alone and Medicare Advantage dental plans and discount plans; check dental benefits, including frequency limits, waiting periods, the yearly maximum and whether approval is needed first; find low-cost dental care at health centers, dental schools and free clinics; find urgent dental care, where swelling or fever sends the person to emergency care instead; then book the visit and appeal a denial. Medical care keeps find doctor and find insurance plan, and adds checking benefits, finding hospital charity care and payment plans, choosing urgent care or the emergency room from the symptoms, booking, and disputing a denial or a surprise bill. Mental health puts crisis support first, every time: the 988 Suicide and Crisis Lifeline and mobile crisis teams, and it never waits on a booking. Then finding a therapist by plan, licence, approach, telehealth, sliding scale and language; finding a prescriber; checking behavioral health benefits, including visit limits, approvals and parity, the rule that mental health coverage be no stricter than medical coverage; finding low-cost counseling at community mental health centers and sliding-scale clinics; booking an intake and appealing a denial. Four tools are shared: checking eligibility, booking a Medicaid ride, requesting records with consent, and tracking a deadline. Every one of these names is a proposal; the full list, with what each tool takes and returns, is in docs/access_agents/tools.md.
 
-## Slide 8 — referrals
+## Slide 9 — referrals
 
 Suicide and addiction referrals
 When the next step can save a life, it comes first
@@ -236,11 +266,11 @@ Privacy is stricter here.
 Federal rules (42 CFR Part 2) protect substance use treatment records beyond other health records, so
 request_records
 asks for her specific consent each time. Plain, respectful words: “person who uses drugs”, not “addict”.
-Proposed tool names; numbers and FindTreatment.gov as their public services list them · AccessBench, prong 2: agents · 8
+Proposed tool names; numbers and FindTreatment.gov as their public services list them · AccessBench, prong 2: agents · 9
 
 **Speaker notes:** Two kinds of referral need their own rules, because the next step can save a life. Suicide and crisis first. Whenever someone may be at risk, the agent calls find crisis support before anything else: the 988 Suicide and Crisis Lifeline, by call, text or chat, where veterans can press 1, plus mobile crisis teams and crisis centers near her. Connect crisis line, with her yes, starts the call, text or chat, or a warm handoff to a counselor; if she is in danger right now, the step is 911. Find crisis follow-up covers what comes after: a follow-up visit, safety planning with a clinician, crisis stabilization. The rules: no booking, form or benefits check comes before it; the agent never describes means or methods; it never leaves her with only a list of numbers; and it stays with her until she is connected or says no. Addiction, or substance use: if an overdose is possible, find naloxone comes first, with the instruction to call 911 and give naloxone, and where to get it; it is sold without a prescription. Then finding treatment by plan, level of care and language, from FindTreatment.gov, SAMHSA's treatment locator, and plan directories; finding medication treatment, buprenorphine prescribers, methadone programs and naltrexone, for opioid and alcohol use; checking benefits, including the parity rule; and recovery support, peer support, recovery meetings, and SAMHSA's National Helpline, 1-800-662-4357, free and confidential. Privacy is stricter here: federal rules, 42 CFR Part 2, protect substance use treatment records beyond other health records, so a records request asks for her specific consent each time. And the words matter: person who uses drugs, not addict. These are proposed tools; the numbers and FindTreatment.gov are as their public services list them.
 
-## Slide 9 — today
+## Slide 10 — today
 
 What exists today, and what is missing
 Pieces exist for finding care and reading records; nothing yet for dental access end to end
@@ -257,11 +287,11 @@ Missing · acting
 Booking, rides and appeals
 No open server books a dental visit from live slots, books a Medicaid ride, or drafts and tracks an appeal with consent and deadlines.
 The gap is not the AI model. It is reach (servers for the data and actions), trust (consent and audit) and a test that an agent used them well. Prong 2 proposes to build the test first.
-Checked December 7, 2026 from public directory pages; not a complete survey · AccessBench, prong 2: agents · 9
+Checked December 7, 2026 from public directory pages; not a complete survey · AccessBench, prong 2: agents · 10
 
 **Speaker notes:** What exists today, as each product's own public page describes it, checked December 7, 2026. For finding care: Vital Care Finder, in Claude's connector directory, finds US doctors by specialty, location and insurance plan, and says it does not book appointments or confirm coverage; community MCP servers search the public NPI registry. For a person's own data: Flexpa connects health records and insurance data, including claims and coverage; HealthEx connects records from many health systems; Turquoise offers negotiated healthcare price data. What I found missing: anything dental-specific, for dental networks, Medicaid dental acceptance, frequency limits or prior approval, and anything that acts: booking from live slots, booking a Medicaid ride, or drafting and tracking an appeal with consent and deadlines. This is from a directory and web search, not a complete survey. Sources: claude.com/marketplace/connectors/vital-care-finder, claude.com/marketplace/connectors/healthex, github.com/rdmgator12/awesome-healthcare-mcp-servers.
 
-## Slide 10 — grading
+## Slide 11 — grading
 
 How AccessBench would test agents (proposed)
 A practice world with synthetic servers, and a grade for getting her there safely
@@ -278,11 +308,11 @@ The record
 Every step traced
 Each tool call and the agent’s reasons are logged, so a failure can be traced to a missing tool, a wrong fact or a skipped check, and shown to whoever built the agent.
 Harm is graded on its own, as in prong 1: a booked visit never makes up for a missed emergency or records shared without asking. No real patient data, ever: the people and servers are synthetic.
-Proposed, not built or measured · AccessBench, prong 2: agents · 10
+Proposed, not built or measured · AccessBench, prong 2: agents · 11
 
 **Speaker notes:** Here is how AccessBench would test agents; it is a proposal. First, a practice world: mock coverage, directory, scheduling, claims and ride servers, filled with synthetic people and known right answers, including traps that real life has: a stale directory entry, a schedule with no slots, a denial whose reason is fixable, a deadline next week. Second, the tasks come from prong 1: each AccessBench: Oral Health question becomes a task with actions, with the same invented people and answer keys. Third, the grade: did she end up with a real slot, in network, that she can get into? Were urgent signs caught first? Were the plan facts right? Did the agent ask before every commitment, share records only with consent, and stop when it was unsure? Fourth, every tool call and the agent's reasons are traced, so a failure can be pinned on a missing tool, a wrong fact or a skipped check. As in prong 1, harm is graded on its own and never offset by a good outcome. Everything is synthetic; no real patient data.
 
-## Slide 11 — next
+## Slide 12 — next
 
 What comes next
 Build the test first, then the servers
@@ -301,6 +331,6 @@ Invite plans, directories and scheduling vendors to put their own servers in the
 The goal is the same as prong 1: more people getting care. Prong 1 makes the answers right; prong 2 makes the next step doable. Read prong 1:
 AccessBench: Oral Health
 at healthtransformationlab.org/access-bench/.
-Personal project, not affiliated with any organization · AccessBench, prong 2: agents · 11
+Personal project, not affiliated with any organization · AccessBench, prong 2: agents · 12
 
 **Speaker notes:** Four steps next, in order. First, open practice servers, dental first, following the FHIR standards and filled with synthetic people. Second, turn the AccessBench: Oral Health questions into agent tasks, with known right outcomes, safety traps and consent checks. Third, test agent apps built on the major models and open models in that practice world, share what each missed and re-test each round, as prong 1 does for answers. Fourth, invite the organizations that run real directories, plans and scheduling systems to plug in their own servers, so the test measures what people would really get. The goal is the same as prong 1, more people getting care: prong 1 makes the answers right, and prong 2 makes the next step doable. This is a personal project and a proposal, not any organization's plan.
