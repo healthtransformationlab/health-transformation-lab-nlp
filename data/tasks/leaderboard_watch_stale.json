@@ -1,0 +1,7 @@
+{
+  "stale_hours": 8.96,
+  "last_finished_ts": "2026-12-11T01:20:54Z",
+  "recorded_ts": "2026-12-11T10:18:21.986479Z",
+  "severity_code": "SEV3",
+  "reason_text": "leaderboard-watch has not completed for six or more hours (014 BUG3 #809)"
+}
